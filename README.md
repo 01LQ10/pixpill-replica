@@ -190,12 +190,6 @@ cc -std=c99 -Wall -Wextra test/pill_gamma_host_test.c App/port/pill_gamma.c -I A
 
 固件占用（当前 arm-none-eabi-gcc 16.1 实测）：Flash ≈ 59 KB（90%），RAM ≈ 2.0 KB（25%）。
 
-## Roadmap / 待办
-
-- [ ] SC7A20H 运动唤醒 + USB 充电唤醒实现（故障兜底 ERR 屏已实现，双唤醒尚待实现）
-- [ ] C8724QP 休眠电流实测（规格书 ~250 µA）
-- [ ] 量产参数定标：静止关机恢复 22 s、摇动阈值标定
-- [ ] 可选：液体算法整数化（省软浮点）
 
 ## 许可证与致谢
 
