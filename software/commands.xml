@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XmlCommands xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="commands.xsd"
+             target="statusbar">
+
+  <!-- Status bar menu with nested build commands -->
+  <!-- <XmlCommand buttonTitle="Build" icon="tools" alignment="left" priority="999">
+    <RunApplicationCommand path="C:\msys64\ucrt64\bin\cmake.EXE" arguments="-DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=E:/pixpill/software/cmake/arm-none-eabi.cmake -DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=TRUE -S E:/pixpill/software -B E:/pixpill/software/build -G Ninja" />
+  </XmlCommand> -->
+
+  <XmlCommand buttonTitle="Flash PY32" icon="tools" alignment="left" priority="100">
+    <RunApplicationCommand path="powershell.exe" arguments="-NoProfile -ExecutionPolicy Bypass -File &quot;E:\pixpill\software\.vscode\flash.ps1&quot;" />
+  </XmlCommand>
+
+</XmlCommands>

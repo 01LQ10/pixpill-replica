@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated from src/commands/xmlSchema.ts - do not edit by hand (run: npm run gen:xsd) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+	<xs:element name="XmlCommands">
+		<xs:annotation>
+			<xs:documentation>Root element of commands.xml. The optional target attribute sets the default placement for all commands.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="XmlCommand"/>
+				<xs:element ref="XmlMenuItem"/>
+				<xs:element ref="XmlIncludeCommand"/>
+			</xs:choice>
+			<xs:attribute name="target">
+				<xs:annotation>
+					<xs:documentation>Default target for commands that do not set their own. Defaults to &quot;statusbar&quot;.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="statusbar"/>
+						<xs:enumeration value="explorer"/>
+						<xs:enumeration value="editor-title"/>
+						<xs:enumeration value="editor-context"/>
+						<xs:enumeration value="explorer-context"/>
+						<xs:enumeration value="chat-title"/>
+						<xs:enumeration value="scm-title"/>
+						<xs:enumeration value="timeline-title"/>
+						<xs:enumeration value="view-title"/>
+						<xs:enumeration value="activitybar"/>
+						<xs:enumeration value="panel"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="XmlCommand">
+		<xs:annotation>
+			<xs:documentation>A single executable command. Child elements define what happens when it is invoked; they run in sequence.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="RunApplicationCommand"/>
+				<xs:element ref="OpenApplicationCommand"/>
+				<xs:element ref="BatchCommand"/>
+				<xs:element ref="MessageBoxCommand"/>
+				<xs:element ref="If"/>
+			</xs:choice>
+			<xs:attribute name="buttonTitle" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Label shown on the button, tree item, or quick pick entry.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="description" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional description shown in quick picks and status bar hovers.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="icon" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Codicon id rendered before the title, e.g. &quot;git-branch&quot; or &quot;terminal&quot;. Pick one from IntelliSense so it renders. For target=&quot;editor-title&quot; specifically: this icon gets its own editor toolbar button only when it is one of the curated palette icons (&quot;play&quot;, &quot;debug-alt&quot;, &quot;gear&quot;, &quot;terminal&quot;, &quot;rocket&quot;, &quot;beaker&quot;, &quot;checklist&quot;, &quot;refresh&quot;, &quot;cloud-upload&quot;, &quot;search&quot;, &quot;tools&quot;, &quot;zap&quot;); any other icon (or no icon) still works, but shows up in the &quot;…&quot; overflow Quick Pick instead. Multiple editor-title commands sharing the same palette icon share that one button and open a small Quick Pick of just those commands.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="target">
+				<xs:annotation>
+					<xs:documentation>Where this command appears. Defaults to the target of the &lt;XmlCommands&gt; root.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="statusbar"/>
+						<xs:enumeration value="explorer"/>
+						<xs:enumeration value="editor-title"/>
+						<xs:enumeration value="editor-context"/>
+						<xs:enumeration value="explorer-context"/>
+						<xs:enumeration value="chat-title"/>
+						<xs:enumeration value="scm-title"/>
+						<xs:enumeration value="timeline-title"/>
+						<xs:enumeration value="view-title"/>
+						<xs:enumeration value="activitybar"/>
+						<xs:enumeration value="panel"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="viewId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>View id for target=&quot;view-title&quot;, e.g. viewId=&quot;terminal&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="color" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar foreground color: a theme color id (e.g. &quot;statusBarItem.warningForeground&quot;) or a CSS color like &quot;#ff8800&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="backgroundColor" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar background theme color id. Only theme color ids are supported (not CSS colors), e.g. &quot;statusBarItem.warningBackground&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="projectFilename" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Only offer this command when the workspace (or the clicked file) matches this filename, e.g. &quot;MyApp.sln&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="alignment">
+				<xs:annotation>
+					<xs:documentation>Status bar alignment (target=&quot;statusbar&quot; only).</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="left"/>
+						<xs:enumeration value="right"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="priority" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>Status bar ordering priority; higher values appear further to the left.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="XmlMenuItem">
+		<xs:annotation>
+			<xs:documentation>A menu/group node. Shows a quick pick (status bar) or an expandable tree node (explorer, activity bar, panel) with its children.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="XmlCommand"/>
+				<xs:element ref="XmlMenuItem"/>
+			</xs:choice>
+			<xs:attribute name="buttonTitle" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Label shown on the button, tree item, or quick pick entry.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="description" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional description shown in quick picks and status bar hovers.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="icon" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Codicon id rendered before the title, e.g. &quot;git-branch&quot; or &quot;terminal&quot;. Pick one from IntelliSense so it renders. For target=&quot;editor-title&quot; specifically: this icon gets its own editor toolbar button only when it is one of the curated palette icons (&quot;play&quot;, &quot;debug-alt&quot;, &quot;gear&quot;, &quot;terminal&quot;, &quot;rocket&quot;, &quot;beaker&quot;, &quot;checklist&quot;, &quot;refresh&quot;, &quot;cloud-upload&quot;, &quot;search&quot;, &quot;tools&quot;, &quot;zap&quot;); any other icon (or no icon) still works, but shows up in the &quot;…&quot; overflow Quick Pick instead. Multiple editor-title commands sharing the same palette icon share that one button and open a small Quick Pick of just those commands.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="target">
+				<xs:annotation>
+					<xs:documentation>Where this command appears. Defaults to the target of the &lt;XmlCommands&gt; root.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="statusbar"/>
+						<xs:enumeration value="explorer"/>
+						<xs:enumeration value="editor-title"/>
+						<xs:enumeration value="editor-context"/>
+						<xs:enumeration value="explorer-context"/>
+						<xs:enumeration value="chat-title"/>
+						<xs:enumeration value="scm-title"/>
+						<xs:enumeration value="timeline-title"/>
+						<xs:enumeration value="view-title"/>
+						<xs:enumeration value="activitybar"/>
+						<xs:enumeration value="panel"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="viewId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>View id for target=&quot;view-title&quot;, e.g. viewId=&quot;terminal&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="color" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar foreground color: a theme color id (e.g. &quot;statusBarItem.warningForeground&quot;) or a CSS color like &quot;#ff8800&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="backgroundColor" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar background theme color id. Only theme color ids are supported (not CSS colors), e.g. &quot;statusBarItem.warningBackground&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="projectFilename" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Only offer this command when the workspace (or the clicked file) matches this filename, e.g. &quot;MyApp.sln&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="alignment">
+				<xs:annotation>
+					<xs:documentation>Status bar alignment (target=&quot;statusbar&quot; only).</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="left"/>
+						<xs:enumeration value="right"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="priority" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>Status bar ordering priority; higher values appear further to the left.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="XmlIncludeCommand">
+		<xs:annotation>
+			<xs:documentation>Includes another commands XML file. Relative paths resolve against the including file.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:attribute name="path" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Path to the XML file to include (absolute, or relative to this file).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="buttonTitle" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Label shown on the button, tree item, or quick pick entry.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="description" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Optional description shown in quick picks and status bar hovers.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="icon" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Codicon id rendered before the title, e.g. &quot;git-branch&quot; or &quot;terminal&quot;. Pick one from IntelliSense so it renders. For target=&quot;editor-title&quot; specifically: this icon gets its own editor toolbar button only when it is one of the curated palette icons (&quot;play&quot;, &quot;debug-alt&quot;, &quot;gear&quot;, &quot;terminal&quot;, &quot;rocket&quot;, &quot;beaker&quot;, &quot;checklist&quot;, &quot;refresh&quot;, &quot;cloud-upload&quot;, &quot;search&quot;, &quot;tools&quot;, &quot;zap&quot;); any other icon (or no icon) still works, but shows up in the &quot;…&quot; overflow Quick Pick instead. Multiple editor-title commands sharing the same palette icon share that one button and open a small Quick Pick of just those commands.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="target">
+				<xs:annotation>
+					<xs:documentation>Where this command appears. Defaults to the target of the &lt;XmlCommands&gt; root.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="statusbar"/>
+						<xs:enumeration value="explorer"/>
+						<xs:enumeration value="editor-title"/>
+						<xs:enumeration value="editor-context"/>
+						<xs:enumeration value="explorer-context"/>
+						<xs:enumeration value="chat-title"/>
+						<xs:enumeration value="scm-title"/>
+						<xs:enumeration value="timeline-title"/>
+						<xs:enumeration value="view-title"/>
+						<xs:enumeration value="activitybar"/>
+						<xs:enumeration value="panel"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="viewId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>View id for target=&quot;view-title&quot;, e.g. viewId=&quot;terminal&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="color" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar foreground color: a theme color id (e.g. &quot;statusBarItem.warningForeground&quot;) or a CSS color like &quot;#ff8800&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="backgroundColor" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Status bar background theme color id. Only theme color ids are supported (not CSS colors), e.g. &quot;statusBarItem.warningBackground&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="projectFilename" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Only offer this command when the workspace (or the clicked file) matches this filename, e.g. &quot;MyApp.sln&quot;.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="alignment">
+				<xs:annotation>
+					<xs:documentation>Status bar alignment (target=&quot;statusbar&quot; only).</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="left"/>
+						<xs:enumeration value="right"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="priority" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>Status bar ordering priority; higher values appear further to the left.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="RunApplicationCommand">
+		<xs:annotation>
+			<xs:documentation>Runs an executable (in the integrated &quot;Dynamic Commands&quot; terminal when available). Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:attribute name="path" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Executable to run, e.g. &quot;dotnet&quot; or &quot;C:\Tools\app.exe&quot;. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="arguments" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Command line arguments. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="workingDirectory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Working directory for the command. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="OpenApplicationCommand">
+		<xs:annotation>
+			<xs:documentation>Launches an application; when windowTitle is set, tries to focus an already running window first (Windows only).</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:attribute name="path" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Executable to launch. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="arguments" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Command line arguments. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="windowTitle" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Exact window title to activate before launching a new instance (Windows only).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="workingDirectory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Working directory for the command. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="MessageBoxCommand">
+		<xs:annotation>
+			<xs:documentation>Shows a modal message. Optional &lt;OnButtonClick&gt; children run commands depending on the clicked button.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="OnButtonClick"/>
+			</xs:choice>
+			<xs:attribute name="text" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Message text. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="caption" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Dialog detail/caption line.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="icon">
+				<xs:annotation>
+					<xs:documentation>Message severity: info (default), warning, or error/critical.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="info"/>
+						<xs:enumeration value="warning"/>
+						<xs:enumeration value="error"/>
+						<xs:enumeration value="critical"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="buttons">
+				<xs:annotation>
+					<xs:documentation>Button set shown in the dialog. Defaults to OK.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="OK"/>
+						<xs:enumeration value="OKCancel"/>
+						<xs:enumeration value="YesNo"/>
+						<xs:enumeration value="YesNoCancel"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="workingDirectory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Working directory for the command. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="BatchCommand">
+		<xs:annotation>
+			<xs:documentation>Runs its text content as batch lines via cmd.exe (lines are joined with &quot;&amp;&quot;). Put one command per line.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType mixed="true">
+			<xs:attribute name="keepWindowOpened" type="xs:boolean">
+				<xs:annotation>
+					<xs:documentation>true keeps the cmd window open after the batch finishes (cmd /k instead of /c).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="workingDirectory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Working directory for the command. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="OnButtonClick">
+		<xs:annotation>
+			<xs:documentation>Commands to run when the given message box button is clicked.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="RunApplicationCommand"/>
+				<xs:element ref="OpenApplicationCommand"/>
+				<xs:element ref="BatchCommand"/>
+				<xs:element ref="MessageBoxCommand"/>
+				<xs:element ref="If"/>
+			</xs:choice>
+			<xs:attribute name="button" use="required">
+				<xs:annotation>
+					<xs:documentation>Button label that triggers these commands: OK, Cancel, Yes, or No.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="OK"/>
+						<xs:enumeration value="Cancel"/>
+						<xs:enumeration value="Yes"/>
+						<xs:enumeration value="No"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="If">
+		<xs:annotation>
+			<xs:documentation>Conditional execution: evaluates &lt;Conditions&gt; and runs the &lt;Then&gt; commands when they pass, otherwise the &lt;Else&gt; commands.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="Conditions"/>
+				<xs:element ref="Then"/>
+				<xs:element ref="Else"/>
+			</xs:choice>
+			<xs:attribute name="gating">
+				<xs:annotation>
+					<xs:documentation>&quot;and&quot; (default) requires all conditions to pass; &quot;or&quot; requires at least one.</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="and"/>
+						<xs:enumeration value="or"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="workingDirectory" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Working directory for the command. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="Conditions">
+		<xs:annotation>
+			<xs:documentation>Container for the conditions of an &lt;If&gt; block.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="FileExists"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="Then">
+		<xs:annotation>
+			<xs:documentation>Commands executed when the &lt;If&gt; conditions pass.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="RunApplicationCommand"/>
+				<xs:element ref="OpenApplicationCommand"/>
+				<xs:element ref="BatchCommand"/>
+				<xs:element ref="MessageBoxCommand"/>
+				<xs:element ref="If"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="Else">
+		<xs:annotation>
+			<xs:documentation>Commands executed when the &lt;If&gt; conditions do not pass.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="RunApplicationCommand"/>
+				<xs:element ref="OpenApplicationCommand"/>
+				<xs:element ref="BatchCommand"/>
+				<xs:element ref="MessageBoxCommand"/>
+				<xs:element ref="If"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="FileExists">
+		<xs:annotation>
+			<xs:documentation>Passes when the given file exists (or does not exist, with negate=&quot;true&quot;).</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:attribute name="path" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>File path to test. Supports variables: $(WorkspaceRoot), $(SolutionDir), $(SolutionPath), $(SolutionName) and environment variables like $(USERPROFILE).</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="negate" type="xs:boolean">
+				<xs:annotation>
+					<xs:documentation>true inverts the check: the condition passes when the file does NOT exist.</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+</xs:schema>

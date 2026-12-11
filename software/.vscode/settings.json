@@ -1,0 +1,15 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.autocomplete": "default",
+    "editor.suggestOnTriggerCharacters": true,
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/arm-none-eabi-gcc.exe",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "serialLab.connection": {
+        "baudRate": 115200,
+        "dataBits": 8,
+        "parity": "none",
+        "stopBits": 1
+    },
+    "serialLab.protocol": "firewater"
+}

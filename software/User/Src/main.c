@@ -1,0 +1,137 @@
+/**
+ ******************************************************************************
+ * @file    main.c
+ * @author  MCU Application Team
+ * @brief   Main program body
+ ******************************************************************************
+ * @attention
+ *
+ * <h2><center>&copy; Copyright (c) 2023 Puya Semiconductor Co.
+ * All rights reserved.</center></h2>
+ *
+ * This software component is licensed by Puya under BSD 3-Clause license,
+ * the "License"; You may not use this file except in compliance with the
+ * License. You may obtain a copy of the License at:
+ *                        opensource.org/licenses/BSD-3-Clause
+ *
+ ******************************************************************************
+ * @attention
+ *
+ * <h2><center>&copy; Copyright (c) 2016 STMicroelectronics.
+ * All rights reserved.</center></h2>
+ *
+ * This software component is licensed by ST under BSD 3-Clause license,
+ * the "License"; You may not use this file except in compliance with the
+ * License. You may obtain a copy of the License at:
+ *                        opensource.org/licenses/BSD-3-Clause
+ *
+ ******************************************************************************
+ */
+
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+#include "uart.h" /* MX_USART1_UART_Init（main 直调） */
+#include "pill_app.h"
+
+/* Private test ------------------------------------------------------------*/
+
+/* Private define ------------------------------------------------------------*/
+/* Private variables ---------------------------------------------------------*/
+/* Private user code ---------------------------------------------------------*/
+/* Private macro -------------------------------------------------------------*/
+/* Private function prototypes -----------------------------------------------*/
+static void APP_SystemClockConfig(void);
+
+/**
+ * @brief  Main program.
+ * @retval int
+ */
+int main(void)
+{
+	/* Reset of all peripherals, Initializes the Systick. */
+	HAL_Init();
+
+	/* Configure the system clock */
+	APP_SystemClockConfig();
+
+	/* Initialize USART1 (PB6-TX / PB7-RX) */
+	MX_USART1_UART_Init();
+
+	/* 基本模拟运行（2026-10-15 接入）：gravity → render → sim（PILL_DEFAULT_MODE=沙）
+	   → fsm 装配后进入唯一帧循环，不返回。电源管理 PILL_POWER_EN=1（2026-10-15 起
+	   nPM1100 船运/充电动画全量在用；旧注释“PILL_POWER_EN=0 整段剔除（nPM1100 未使用）”
+	   已过期，2026-10-16 更正）。日志输出由 pill_config.h 的 PILL_DEBUG_LOG 等开关控制。 */
+	pill_app_run();
+}
+
+
+/**
+ * @brief  System Clock Configuration
+ * @param  None
+ * @retval None
+ */
+static void APP_SystemClockConfig(void)
+{
+	RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+	RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+	/* Oscillator Configuration */
+	RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+	RCC_OscInitStruct.HSIState = RCC_HSI_ON; /* Enable HSI */
+#if defined(RCC_HSIDIV_SUPPORT)
+	RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1; /* HSI not divided */
+#endif
+	RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_24MHz; /* Set HSI to 24MHz */
+	RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+	RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+	/* Configure oscillators */
+	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+	{
+		APP_ErrorHandler();
+	}
+
+	/* Clock source configuration */
+	RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1; /* Select clock types HCLK, SYSCLK, PCLK1 */
+	RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;									   /* 24MHz HSI x2 = 48MHz SYSCLK */
+	RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;											   /* AHB clock not divide */
+	RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;											   /* APB clock not divided */
+	/* Configure clock source */
+	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK)
+	{
+		APP_ErrorHandler();
+	}
+}
+
+/**
+ * @brief  This function is executed in case of error occurrence.
+ * @param  None
+ * @retval None
+ */
+void APP_ErrorHandler(void)
+{
+	/* Infinite loop */
+	while (1)
+	{
+	}
+}
+
+#ifdef USE_FULL_ASSERT
+/**
+ * @brief  Reports the name of the source file and the source line number
+ *         where the assert_param error has occurred.
+ * @param  file: pointer to the source file name
+ * @param  line: assert_param error line source number
+ * @retval None
+ */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+	/* User can add his own implementation to report the file name and line number,
+	   for example: printf("Wrong parameters value: file %s on line %d\r\n", file, line)  */
+	/* Infinite loop */
+	while (1)
+	{
+	}
+}
+#endif /* USE_FULL_ASSERT */
+
+/************************ (C) COPYRIGHT Puya *****END OF FILE******************/
