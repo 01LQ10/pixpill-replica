@@ -1,5 +1,7 @@
 # PixPill-Lite
 
+该项目停止更新，正在进行新版优化...
+
 > 96 颗 LED 药丸互动吊坠的低成本复刻：重力流体模拟 + 七种玩法，PY32F030 + nPM1100，纯 C 裸机固件。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
