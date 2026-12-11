@@ -42,7 +42,7 @@
 │   ├── sim/      L1 可移植纯 C 算法核心（沙/液/蛇/骰子/方块/生命/烛火）+ 宿主自测入口
 │   ├── test/     宿主机单元测试（不参与固件构建）
 │   ├── cmake/    工具链文件与链接脚本
-│   ├── tools/    vendored OpenOCD 0.12（含 py32f030.cfg）
+│   ├── tools/    vendored OpenOCD 0.12（已精简：仅 CMSIS-DAP + py32f030）
 │   └── AGENTS.md 开发约定、踩坑记录与完整验证命令
 ├── docs/         发布与设计文档（立创项目介绍、四平台发布大纲等）
 ├── README.md     本文件

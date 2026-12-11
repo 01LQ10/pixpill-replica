@@ -40,8 +40,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File E:\pixpill\software\.vscode\
 
 - Uses the **vendored** `tools\openocd-0.12.0\bin\openocd.exe` with `interface/cmsis-dap.cfg` + `target/py32f030.cfg`,
   programs `build\pixpill.hex` with verify+reset. Probe: DAPLink/CMSIS-DAP v2, SWD.
-- **Do not use `openocd` from PATH** (MSYS2 build): it has no `py32f030.cfg` and fails. Same for `openocd_run.bat`
-  inside the vendored tree (it targets `py32f002b`).
+- **Do not use `openocd` from PATH** (MSYS2 build): it has no `py32f030.cfg` and fails. The old `openocd_run.bat`
+  inside the vendored tree (wrong target `py32f002b`, used PATH) was deleted 2026-12.
 - `.vscode/tasks.json` "PY32: Flash" invokes the same `flash.ps1` (the stale STM32F4x task was fixed 2026-10-16);
   `commands.xml` "Flash PY32" status-bar button runs the same `flash.ps1`.
 
@@ -144,7 +144,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File E:\pixpill\software\.vscode\
 - `Drivers/` — vendor PY32F0xx HAL + CMSIS; treat as read-only third-party code.
 - `cmake/` — toolchain file + linker script `py32f030x8_flash.ld` (flash/RAM sizes live here).
 - `hardware/` — EasyEDA exports (schematic PDF, Gerber, pick-and-place, netlist) and datasheets.
-- `tools/openocd-0.12.0/` — vendored OpenOCD (has the `py32*` target configs).
+- `tools/openocd-0.12.0/` — vendored OpenOCD，2026-12 精简为仅 PY32F030：保留 `bin/`（openocd.exe + 4 个必需 DLL）
+  与 `scripts/{interface/cmsis-dap.cfg,target/py32f030.cfg,target/swj-dp.tcl,mem_helper.tcl}`，其余 board/chip/cpld/cpu/fpga/
+  interface/target 脚本与 tools/test 脚本全部删除。新增其他芯片支持时需从上游重新取回对应脚本。
 - Root `.tmp_*` files — scratch output from datasheet/PDF extraction; disposable, never build on them (all existing
   ones were deleted 2026-10-16: `.tmp_pnp.py`, plus earlier `.tmp_config_test_host*` / `.tmp_driver_c8724_backup/`).
 - 2026-10-16 code cleanup (for archaeology): dead `npm1100_poll_events` edge machinery commented out with restore
